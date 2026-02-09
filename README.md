@@ -1,8 +1,22 @@
-# LLM Agent Pipeline
+# Agent Pipeline
+
+## 100% vibe coded
 
 A powerful, Tmux-integrated multi-agent coding pipeline powered by LangGraph and DeepSeek.
 
-![Pipeline Architecture](https://mermaid.ink/img/pako:eNpVkMFOwzAQRH9l5XMq8QdwQ4CIW4XUChV4WLyJ10S2E68ToCr_jrOCXPayR2_2zYzW0JkGwy9G18bJ4L3RCO-dK2g_nJ0gOX84QvL6conk7OIEycnZAZL9my0k-xdbSNZvt5Csv2whWb_ZQLJ6vYFk9WoNyfLFGpLliyUkyxdLSJYvl5Asny8hWT5fQLJ8Po9k-Xweyfx5Hsn8eR7J_Hkeyfx5Hsn8eR7J_PkckvnzOSTz53NI5s_nkMyfzyGZP59DMn8-h2T-fA7J_PkckvnzOSTz53NI5s_nkMyfzyGZP59D8j_zOSSPP_8g-ffzD5L_Pv8g-e_zD5J_P_8g-e_zD5J_P_8g-e_zD5L_Pv8g-e_zD5L_Pv8g-bfzD5L_Ov8g-bfzD5L_Ov8g-bfzD5L_Ov8g-bfzD5L_Ov8g-bfzD5L_Ov8g-a_zD5L_Ov8g-a_zD5L_Pv8g-e_zD5L_Pv8g-e_zD5L_Pv8g-e_zD5L_Pv8g-e_zD5L_Pv8g-e_zD5L_Pv8g-e_zD5L_Pv8g-e_zD5L_Pv8g-e_zD5L_Pv8?type=jpg)
+```mermaid
+graph TD
+    User(User Request) --> Spec
+    Spec(📝 Spec Agent) --> Coder
+    Coder(💻 Coder Agent) --> Reviewer
+    Reviewer(🔍 Reviewer Agent) --> Decision{Approved?}
+    
+    Decision -- No --> Feedback(Feedback Loop)
+    Feedback --> Coder
+    
+    Decision -- Yes --> Test(🧪 Test Agent)
+    Test --> End((Finish))
+```
 
 ## 🚀 Features
 
