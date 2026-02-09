@@ -1,0 +1,4 @@
+# Agent Pipeline Dependencies
+httpx>=0.25.0
+langgraph>=0.0.40
+python-dotenv>=1.0.0
