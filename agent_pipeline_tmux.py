@@ -969,19 +969,31 @@ async def run_pipeline(feature_request: str, agent_rules: dict = None):
 def main():
     """Entry point"""
     
-    # Define your feature request here
-    feature_request = """
-    Create a user authentication system with the following features:
+    # Prompt user for feature request
+    print("\n" + "="*70)
+    print("🚀 AI AGENT PIPELINE")
+    print("="*70)
+    print("\nDescribe the feature you want to build.")
+    print("(Enter your request, then press Enter twice to submit)\n")
     
-    - User registration with email and password
-    - Password must be at least 8 characters with 1 number and 1 special character
-    - Email validation (proper format)
-    - Secure password hashing (bcrypt or similar)
-    - Login functionality that returns a JWT token
-    - Token expiration after 24 hours
-    - Rate limiting: max 5 login attempts per minute per IP
-    - Proper error messages for invalid credentials, weak passwords, etc.
-    """
+    lines = []
+    while True:
+        try:
+            line = input()
+        except EOFError:
+            break
+        if line == "" and lines and lines[-1] == "":
+            break
+        lines.append(line)
+    
+    feature_request = "\n".join(lines).strip()
+    
+    if not feature_request:
+        print("❌ No feature request provided. Exiting.")
+        return
+    
+    print(f"\n📋 Feature request received ({len(feature_request)} chars)")
+    print("="*70)
     
     # Run the pipeline
     asyncio.run(run_pipeline(feature_request))
